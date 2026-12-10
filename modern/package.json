@@ -6,9 +6,9 @@
   "license": "MIT",
   "main": "build/index.js",
   "module": "src/index.js",
-  "packageManager": "pnpm@11.4.0",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
-    "node": "24.22.3"
+    "node": "24.24.0"
   },
   "scripts": {
     "check": "node --test ../test/es3.test.js",

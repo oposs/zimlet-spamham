@@ -17,6 +17,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - The Modern zimlet builds with pnpm instead of npm, and CI runs it
   through repo-infra's `ri-ci-node-pnpm` piece. The package is unchanged.
+- The Modern zimlet builds with Node 24.24.0 and pnpm 11.29.0, and
+  build tools pulled in by zimlet-cli are raised past known advisories
+  (`tar`, `cross-spawn`, `websocket-driver`, `terser`, `uuid`). The
+  package is unchanged.
 
 ### Fixed
 

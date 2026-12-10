@@ -1,2 +1,11 @@
 allowBuilds:
   esbuild: true
+# Transitive dependencies of zimlet-cli 20.0.0 with advisories; see
+# docs/maintainer-notes.md, "Modern build with pnpm".
+overrides:
+  cross-spawn@<6.0.8: ^6.0.8
+  cross-spawn@>=7 <7.1.1: ^7.1.1
+  tar@<8.0.2: ^8.0.2
+  terser@<5.51.3: ^5.51.3
+  uuid@<11.1.1: ^11.1.1
+  websocket-driver@<0.8.3: ^0.8.3
