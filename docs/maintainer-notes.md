@@ -22,6 +22,20 @@ bundle; `check` runs the ES3 test, which needs no build. pnpm runs no
 dependency install scripts unless allowed: `modern/pnpm-workspace.yaml`
 allows the one of esbuild, which zimlet-cli builds with.
 
+Node stays on the 24 line: `@zimbra/zimlet-cli` 20.0.0 declares
+`engines.node` `^24.18.0`. A build with Node 26.15.0 produced the same
+bundle on 2026-12-10, but that is outside the range zimlet-cli supports.
+
+The `overrides` in `modern/pnpm-workspace.yaml` lift transitive
+dependencies of zimlet-cli 20.0.0 past published advisories: `tar` (pulled
+in by `gittar`, used only by `zimlet create`), `cross-spawn`,
+`websocket-driver`, `terser` and `uuid`. None of them ends up in the
+zimlet package. With the overrides the bundle differed from the one
+without them only in webpack's numeric module ids. `ip` 2.0.1
+(GHSA-2p57-rm9w-gvfp) has no patched release, so `pnpm audit` still
+reports it. Drop an override once zimlet-cli itself requires a fixed
+version.
+
 ## Classic files stay ES3
 
 Zimbra compiles all Classic zimlets of an account into one bundle with
