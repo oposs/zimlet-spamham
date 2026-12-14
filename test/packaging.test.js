@@ -120,7 +120,7 @@ test('postinstall: first install', () => {
 
 test('postinstall: upgrade keeps COS default', () => {
   const t = setup({ listing: listing([CLASSIC, MODERN]) });
-  const r = t.run('postinstall.sh', ['configure', '0.11.0']);
+  const r = t.run('postinstall.sh', ['configure', '0.10.0']);
   assert.equal(r.code, 0);
   assert.equal(r.log.filter((l) => /^zmzimletctl deploy/.test(l)).length, 2);
   assert.equal(idx(r.log, /mc default/), -1);

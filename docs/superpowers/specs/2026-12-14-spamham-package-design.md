@@ -14,7 +14,7 @@ OETIKER+PARTNER line with a link and the zimlet version.
   (`ch_oetiker_report_spam_ham_classic`, `ch_oetiker_report_spam_ham_modern`)
   leave the repository completely: files, handler objects, Makefile, tests,
   `.github/repo-infra.json`, README, maintainer notes.
-- Version continues: next release 0.11.0.
+- Version: next release 1.0.0 (release type "major"; user decision 2026-12-14).
 - Package `oposs-spamham-zimbra`, `.deb` and `.rpm`, arch `all`, built with
   nfpm and published to the oposs package registry on gitea.oetiker.ch
   (deb suite `stable`, component `main`), like `oposs/zimlet-outofoffice`.

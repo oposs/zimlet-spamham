@@ -18,7 +18,7 @@
 - Config files: `/etc/oposs-spamham-zimbra/ch_oetiker_report_spamham.xml` and `/etc/oposs-spamham-zimbra/oetikerch-zimlet-report-spamham.xml`.
 - Brand text exactly `OETIKER+PARTNER`, URL exactly `https://www.oetiker.ch`, opened with `target="_blank" rel="noopener noreferrer"`; footer reads `OETIKER+PARTNER · v<version>` with only the name linked. Not translated.
 - Required headers printed by postinstall: `X-ZSR-Type`, `X-ZSR-Domain`, `X-ZSR-Server`.
-- Version stays 0.10.0 in the files; the release flow raises it to 0.11.0. Config template versions (`0.1.10` Classic, `0.1.3` Modern) stay.
+- Version stays 0.10.0 in the files; the release flow raises it to 1.0.0 (release type "major", user decision 2026-12-14). Config template versions (`0.1.10` Classic, `0.1.3` Modern) stay.
 - Classic and core JS stay ES3-safe (`test/es3.test.js`).
 - No real mail addresses in code, tests or docs: use `example.org` / `example.ch`.
 - All commands at most 4 CPUs; podman with `--cpus=4`.
