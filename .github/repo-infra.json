@@ -24,6 +24,12 @@
       "pattern": "^<zimlet name=\"oetikerch-zimlet-report-spamham\" version=\"[^\"]*\"",
       "replacement": "<zimlet name=\"oetikerch-zimlet-report-spamham\" version=\"$VERSION\"",
       "verify": "^<zimlet name=\"oetikerch-zimlet-report-spamham\" version=\"$VERSION\""
+    },
+    {
+      "path": "core/zsr-core.js",
+      "pattern": "^    var VERSION = '[^']*';",
+      "replacement": "    var VERSION = '$VERSION';",
+      "verify": "^    var VERSION = '$VERSION';"
     }
   ],
   "release_assets": [

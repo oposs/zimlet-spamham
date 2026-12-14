@@ -8,6 +8,14 @@
 var ZsrCore = (function () {
     'use strict';
 
+    // Written by the release flow (.github/repo-infra.json).
+    var VERSION = '0.10.0';
+
+    var BRAND = {
+        name: 'OETIKER+PARTNER',
+        url: 'https://www.oetiker.ch'
+    };
+
     var DEFAULTS = {
         // No default recipient: every installation sets its own.
         reportAddress: '',
@@ -722,6 +730,8 @@ var ZsrCore = (function () {
     }
 
     return {
+        VERSION: VERSION,
+        BRAND: BRAND,
         DEFAULTS: DEFAULTS,
         parseConfig: parseConfig,
         buildReportRequest: buildReportRequest,
