@@ -13,7 +13,20 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
+- The package `oposs-spamham-zimbra` (.deb and .rpm, oposs package
+  repository on gitea.oetiker.ch) deploys both zimlets and asks for the
+  report address, team name and server name (`oposs-spamham-setup` on rpm).
+  The answers are kept in `/etc/oposs-spamham-zimbra/` and applied after
+  every upgrade, so an upgrade no longer leaves the zimlets without address.
+- The dialog shows "OETIKER+PARTNER · v<version>" in its last line, the
+  name linked to https://www.oetiker.ch.
+
 ### Changed
+
+- The zimlets are renamed to `ch_oetiker_report_spamham` (Classic) and
+  `oetikerch-zimlet-report-spamham` (Modern). An existing installation gets
+  them as two new zimlets; undeploy `ch_oetiker_report_spam_ham_classic` and
+  `ch_oetiker_report_spam_ham_modern` by hand (docs/INSTALL.md).
 
 - The Modern zimlet builds with pnpm instead of npm, and CI runs it
   through repo-infra's `ri-ci-node-pnpm` piece. The package is unchanged.

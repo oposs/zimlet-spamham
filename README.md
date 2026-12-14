@@ -10,7 +10,8 @@ Modern client.
 ![The dialog in the Classic client, for a mail in Junk](docs/dialog-classic.png)
 
 A click opens a dialog that names the recipient and offers "Headers only"
-or "Whole mail" (default). Every selected mail is then sent to a
+or "Whole mail" (default); its last line links to OETIKER+PARTNER and
+shows the zimlet version. Every selected mail is then sent to a
 configured anti-spam address, one report per mail:
 
 - Mail in Junk is reported as HAM (false positive). A copy with the spam
@@ -40,16 +41,27 @@ The two clients need two zimlets:
 
 ## Install
 
-Download both packages from the
-[latest release](https://github.com/oposs/zimlet-spamham/releases/latest),
-or build them yourself.
+The package `oposs-spamham-zimbra` (.deb and .rpm) deploys both zimlets,
+asks for the report address and applies it after every upgrade:
+
+    sudo apt install oposs-spamham-zimbra      # after adding the oposs repository
+    sudo dnf install oposs-spamham-zimbra && sudo oposs-spamham-setup
+
+[docs/INSTALL.md](docs/INSTALL.md) has the repository setup, the settings
+and the switch from the old zimlet names. The zimlet names are
+`ch_oetiker_report_spamham` (Classic) and `oetikerch-zimlet-report-spamham`
+(Modern). Without the package, deploy the zips from the
+[latest release](https://github.com/oposs/zimlet-spamham/releases/latest)
+by hand (Deploy and Configure below).
 
 ## Build
 
 Node 24 and pnpm 11 for the Modern zimlet (`modern/mise.toml` pins them for
-[mise](https://mise.jdx.dev/)); the packages land in `dist/`:
+[mise](https://mise.jdx.dev/)); the zips land in `dist/`:
 
     make test classic modern
+
+`make package` builds the .deb and .rpm with nfpm in podman.
 
 [docs/maintainer-notes.md](docs/maintainer-notes.md) explains the build of
 the Modern zimlet and why the Classic files stay ES3.
@@ -73,7 +85,7 @@ The HAM copy goes through `/service/upload`, which is limited by
 `zimbraFileUploadMaxSize`. When the upload is refused, the original is
 moved to the Inbox unchanged and the status message says so.
 
-## Deploy
+## Deploy by hand
 
 `zmzimletctl deploy` also enables the zimlet in COS `default`. Remove it
 there and enable it in the COS that should have it:
@@ -90,7 +102,8 @@ client (Ctrl+Shift+R) to see the change.
 ## Configure
 
 The zimlets ship without a report address; set `reportAddress` (or
-`reportByDomain`) before use. The configuration is stored per zimlet name;
+`reportByDomain`) before use. With the package, edit the files in
+`/etc/oposs-spamham-zimbra/` instead (see docs/INSTALL.md). The configuration is stored per zimlet name;
 configure both zimlets with the same values:
 
     zmzimletctl getConfigTemplate <zimlet>.zip > config_template.xml
@@ -125,6 +138,8 @@ raised only when the shipped properties change (`test/template.test.js`);
 after such an upgrade configure the values again.
 
 ## Remove
+
+With the package: `apt remove` or `dnf remove`. By hand:
 
     zmzimletctl undeploy ch_oetiker_report_spamham
     zmzimletctl undeploy oetikerch-zimlet-report-spamham
