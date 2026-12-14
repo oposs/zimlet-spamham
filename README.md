@@ -41,18 +41,47 @@ The two clients need two zimlets:
 
 ## Install
 
-The package `oposs-spamham-zimbra` (.deb and .rpm) deploys both zimlets,
-asks for the report address and applies it after every upgrade:
+Install the package `oposs-spamham-zimbra` on the Zimbra mailbox server.
+It deploys both zimlets (`ch_oetiker_report_spamham` for Classic,
+`oetikerch-zimlet-report-spamham` for Modern) and applies the report
+settings after every upgrade.
 
-    sudo apt install oposs-spamham-zimbra      # after adding the oposs repository
-    sudo dnf install oposs-spamham-zimbra && sudo oposs-spamham-setup
+Debian and Ubuntu (the installation asks for the report address, the team
+name and the server name):
 
-[docs/INSTALL.md](docs/INSTALL.md) has the repository setup, the settings
-and the switch from the old zimlet names. The zimlet names are
-`ch_oetiker_report_spamham` (Classic) and `oetikerch-zimlet-report-spamham`
-(Modern). Without the package, deploy the zips from the
-[latest release](https://github.com/oposs/zimlet-spamham/releases/latest)
-by hand (Deploy and Configure below).
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL -o /etc/apt/keyrings/gitea-oposs.asc https://gitea.oetiker.ch/api/packages/oposs/debian/repository.key
+echo "deb [signed-by=/etc/apt/keyrings/gitea-oposs.asc] https://gitea.oetiker.ch/api/packages/oposs/debian stable main" | sudo tee /etc/apt/sources.list.d/oposs.list
+sudo apt update && sudo apt install oposs-spamham-zimbra
+```
+
+RHEL, Rocky and Alma (`oposs-spamham-setup` asks the same questions):
+
+```sh
+sudo curl -fsSL -o /etc/yum.repos.d/oposs.repo https://gitea.oetiker.ch/api/packages/oposs/rpm.repo
+sudo dnf install oposs-spamham-zimbra
+sudo oposs-spamham-setup
+```
+
+Then allow the report headers once and enable the zimlets per COS, as
+`zimbra`:
+
+```sh
+zmprov mcf +zimbraCustomMimeHeaderNameAllowed X-ZSR-Type +zimbraCustomMimeHeaderNameAllowed X-ZSR-Domain +zimbraCustomMimeHeaderNameAllowed X-ZSR-Server
+zmprov mc <cos> +zimbraZimletAvailableZimlets ch_oetiker_report_spamham +zimbraZimletAvailableZimlets oetikerch-zimlet-report-spamham
+zmprov fc zimlet
+```
+
+Users see the zimlets after reloading the web client (Ctrl+Shift+R).
+`sudo oposs-spamham-setup` changes the settings later; they are kept in
+`/etc/oposs-spamham-zimbra/`.
+
+[docs/INSTALL.md](docs/INSTALL.md) covers unattended installation, the
+other settings, multi-server removal and the switch from the old zimlet
+names. The .deb, .rpm and the zips are also on the
+[releases page](https://github.com/oposs/zimlet-spamham/releases/latest);
+to deploy the zips without the package, see Deploy by hand below.
 
 ## Build
 
