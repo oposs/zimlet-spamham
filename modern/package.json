@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "oetikerch-zimlet-report-spamham",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Send SPAM|HAM for the Zimbra Modern client",
   "license": "MIT",
   "main": "build/index.js",

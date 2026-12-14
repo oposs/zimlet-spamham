@@ -15,6 +15,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+### Fixed
+
+## 1.0.1 - 2026-12-14
+
+### Changed
+
 - The last line of the dialog reads "OP · v<version>" instead of
   "OETIKER+PARTNER · v<version>", still linked to https://www.oetiker.ch.
 
