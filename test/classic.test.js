@@ -437,3 +437,28 @@ test('_readConfig reads every property and applies reportByDomain', () => {
   assert.equal(cfg.reportAddress, 'abuse@example.org');
   assert.equal(cfg.reportTeam, 'Org Team');
 });
+
+test('classic dialog shows the brand footer', () => {
+  const ctx = load();
+  let html = null;
+  function DwtDialog() {}
+  DwtDialog.OK_BUTTON = 1;
+  DwtDialog.CANCEL_BUTTON = 2;
+  DwtDialog.prototype.setContent = function (h) { html = h; };
+  DwtDialog.prototype.getButton = function () { return { setText() {} }; };
+  DwtDialog.prototype.setButtonListener = function () {};
+  DwtDialog.prototype.popup = function () {};
+  DwtDialog.prototype.popdown = function () {};
+  DwtDialog.prototype.dispose = function () {};
+  ctx.DwtDialog = DwtDialog;
+  ctx.Dwt = { getNextId: function (p) { return p + '1'; } };
+  ctx.appCtxt.getShell = function () { return {}; };
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
+  h._showDialog({ title: 'T', text: 'x', headersOnly: 'H', wholeMail: 'W', cancel: 'C', send: 'S' }, () => {});
+  const core = require('../core/zsr-core.js');
+  const footer = '<p class="ZhrBrand"><a href="https://www.oetiker.ch" target="_blank" rel="noopener noreferrer">OETIKER+PARTNER</a> &middot; v' +
+    core.VERSION + '</p>';
+  assert.ok(html.includes(footer), html);
+  assert.ok(html.indexOf(footer) > html.indexOf('ZhrChoice'));
+  assert.ok(html.endsWith(footer + '</div>'), html);
+});

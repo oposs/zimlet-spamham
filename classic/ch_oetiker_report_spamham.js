@@ -278,7 +278,11 @@ ch_oetiker_report_spamham_HandlerObject.prototype._showDialog = function (model,
         enc(model.headersOnly) + '</label> ' +
         '<label><input type="radio" name="' + name + '" id="' + wholeId + '" checked> ' +
         enc(model.wholeMail) + '</label>' +
-        '</p></div>');
+        '</p>' +
+        '<p class="ZhrBrand"><a href="' + enc(ZsrCore.BRAND.url) +
+        '" target="_blank" rel="noopener noreferrer">' + enc(ZsrCore.BRAND.name) +
+        '</a> &middot; v' + enc(ZsrCore.VERSION) + '</p>' +
+        '</div>');
     dialog.getButton(DwtDialog.OK_BUTTON).setText(model.send);
     dialog.getButton(DwtDialog.CANCEL_BUTTON).setText(model.cancel);
     dialog.setButtonListener(DwtDialog.OK_BUTTON, new AjxListener(null, function () {
