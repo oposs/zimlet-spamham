@@ -2,7 +2,7 @@
 # RUN= and provides both itself.
 RUN ?= mise exec --
 
-.PHONY: test classic modern clean
+.PHONY: test classic modern package clean
 
 CLASSIC_FILES = classic/ch_oetiker_report_spamham.xml classic/config_template.xml \
 	classic/ch_oetiker_report_spamham.js core/zsr-core.js \
@@ -45,3 +45,7 @@ dist/oetikerch-zimlet-report-spamham.zip: $(MODERN_FILES)
 
 clean:
 	rm -rf dist build modern/build
+
+# .deb and .rpm of oposs-spamham-zimbra (nfpm in podman), see packaging/.
+package: classic modern
+	packaging/build-packages.sh
