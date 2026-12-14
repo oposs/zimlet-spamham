@@ -13,6 +13,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
+### Changed
+
+### Fixed
+
+## 1.0.0 - 2026-12-14
+
+### New
+
 - The package `oposs-spamham-zimbra` (.deb and .rpm, oposs package
   repository on gitea.oetiker.ch) deploys both zimlets and asks for the
   report address, team name and server name (`oposs-spamham-setup` on rpm).
@@ -34,8 +42,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   build tools pulled in by zimlet-cli are raised past known advisories
   (`tar`, `cross-spawn`, `websocket-driver`, `terser`, `uuid`). The
   package is unchanged.
-
-### Fixed
 
 ## 0.10.0 - 2026-11-26
 
