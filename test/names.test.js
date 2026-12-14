@@ -27,10 +27,14 @@ test('modern NAME', () => {
   assert.equal(require('../modern/src/lib/config.js').NAME, 'oetikerch-zimlet-report-spamham');
 });
 
+// Files that name the old zimlets on purpose: history, the switch-over
+// instructions and the test for a settings file with an old name.
+const MENTION_OLD = ['CHANGES.md', 'docs/INSTALL.md', 'test/names.test.js', 'test/packaging.test.js'];
+
 test('no old names left', () => {
   const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
     .split('\n')
-    .filter((f) => f && f !== 'CHANGES.md' && !f.startsWith('docs/superpowers/') && f !== 'test/names.test.js');
+    .filter((f) => f && !f.startsWith('docs/superpowers/') && !MENTION_OLD.includes(f));
   const old = /spam_ham_(classic|modern)/;
   const hits = [];
   for (const f of files) {
