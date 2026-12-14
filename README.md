@@ -10,8 +10,8 @@ Modern client.
 ![The dialog in the Classic client, for a mail in Junk](docs/dialog-classic.png)
 
 A click opens a dialog that names the recipient and offers "Headers only"
-or "Whole mail" (default); its last line links to OETIKER+PARTNER and
-shows the zimlet version. Every selected mail is then sent to a
+or "Whole mail" (default); its last line reads "OP · v<version>", with
+"OP" linked to https://www.oetiker.ch. Every selected mail is then sent to a
 configured anti-spam address, one report per mail:
 
 - Mail in Junk is reported as HAM (false positive). A copy with the spam
@@ -69,7 +69,7 @@ Then allow the report headers once and enable the zimlets per COS, as
 
 ```sh
 zmprov mcf +zimbraCustomMimeHeaderNameAllowed X-ZSR-Type +zimbraCustomMimeHeaderNameAllowed X-ZSR-Domain +zimbraCustomMimeHeaderNameAllowed X-ZSR-Server
-zmprov mc <cos> +zimbraZimletAvailableZimlets ch_oetiker_report_spamham +zimbraZimletAvailableZimlets oetikerch-zimlet-report-spamham
+zmprov mc <cos> +zimbraZimletAvailableZimlets +ch_oetiker_report_spamham +zimbraZimletAvailableZimlets +oetikerch-zimlet-report-spamham
 zmprov fc zimlet
 ```
 

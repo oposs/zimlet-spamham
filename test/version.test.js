@@ -20,7 +20,7 @@ test('versions agree', () => {
 });
 
 test('brand', () => {
-  assert.deepEqual(core.BRAND, { name: 'OETIKER+PARTNER', url: 'https://www.oetiker.ch' });
+  assert.deepEqual(core.BRAND, { name: 'OP', url: 'https://www.oetiker.ch' });
 });
 
 test('release flow updates core', () => {

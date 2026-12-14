@@ -12,7 +12,7 @@ var ZsrCore = (function () {
     var VERSION = '1.0.0';
 
     var BRAND = {
-        name: 'OETIKER+PARTNER',
+        name: 'OP',
         url: 'https://www.oetiker.ch'
     };
 

@@ -87,7 +87,7 @@ su - zimbra -c 'zmprov mcf +zimbraCustomMimeHeaderNameAllowed X-ZSR-Type +zimbra
 Enable both zimlets for each COS that should have them:
 
 ```sh
-su - zimbra -c 'zmprov mc <cos> +zimbraZimletAvailableZimlets ch_oetiker_report_spamham +zimbraZimletAvailableZimlets oetikerch-zimlet-report-spamham'
+su - zimbra -c 'zmprov mc <cos> +zimbraZimletAvailableZimlets +ch_oetiker_report_spamham +zimbraZimletAvailableZimlets +oetikerch-zimlet-report-spamham'
 ```
 
 Users see the zimlets after reloading the web client.
