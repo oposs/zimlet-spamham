@@ -4,25 +4,25 @@ RUN ?= mise exec --
 
 .PHONY: test classic modern clean
 
-CLASSIC_FILES = classic/ch_oetiker_report_spam_ham_classic.xml classic/config_template.xml \
-	classic/ch_oetiker_report_spam_ham_classic.js core/zsr-core.js \
-	classic/ch_oetiker_report_spam_ham_classic.properties classic/ch_oetiker_report_spam_ham_classic_de.properties \
-	classic/ch_oetiker_report_spam_ham_classic.css classic/report.png
+CLASSIC_FILES = classic/ch_oetiker_report_spamham.xml classic/config_template.xml \
+	classic/ch_oetiker_report_spamham.js core/zsr-core.js \
+	classic/ch_oetiker_report_spamham.properties classic/ch_oetiker_report_spamham_de.properties \
+	classic/ch_oetiker_report_spamham.css classic/report.png
 
 MODERN_JS = modern/build/index.js
 MODERN_SRC = $(shell find modern/src -type f) core/zsr-core.js modern/package.json modern/zimlet.config.js
-MODERN_FILES = modern/ch_oetiker_report_spam_ham_modern.xml modern/config_template.xml \
+MODERN_FILES = modern/oetikerch-zimlet-report-spamham.xml modern/config_template.xml \
 	$(MODERN_JS) \
-	modern/ch_oetiker_report_spam_ham_modern.properties modern/ch_oetiker_report_spam_ham_modern_de.properties
+	modern/oetikerch-zimlet-report-spamham.properties modern/oetikerch-zimlet-report-spamham_de.properties
 
 test:
 	node --test 'test/*.test.js'
 
-classic: dist/ch_oetiker_report_spam_ham_classic.zip
+classic: dist/ch_oetiker_report_spamham.zip
 
-modern: dist/ch_oetiker_report_spam_ham_modern.zip
+modern: dist/oetikerch-zimlet-report-spamham.zip
 
-dist/ch_oetiker_report_spam_ham_classic.zip: $(CLASSIC_FILES)
+dist/ch_oetiker_report_spamham.zip: $(CLASSIC_FILES)
 	mkdir -p dist
 	rm -f $@
 	zip -j $@ $(CLASSIC_FILES)
@@ -38,7 +38,7 @@ modern/node_modules: modern/package.json modern/pnpm-lock.yaml
 $(MODERN_JS): $(MODERN_SRC) modern/node_modules
 	cd modern && $(RUN) pnpm build
 
-dist/ch_oetiker_report_spam_ham_modern.zip: $(MODERN_FILES)
+dist/oetikerch-zimlet-report-spamham.zip: $(MODERN_FILES)
 	mkdir -p dist
 	rm -f $@
 	zip -j $@ $(MODERN_FILES)

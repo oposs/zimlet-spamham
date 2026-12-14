@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "ch_oetiker_report_spam_ham_modern",
+  "name": "oetikerch-zimlet-report-spamham",
   "version": "0.10.0",
   "description": "Send SPAM|HAM for the Zimbra Modern client",
   "license": "MIT",

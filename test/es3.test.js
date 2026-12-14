@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const FILES = ['core/zsr-core.js', 'classic/ch_oetiker_report_spam_ham_classic.js'];
+const FILES = ['core/zsr-core.js', 'classic/ch_oetiker_report_spamham.js'];
 
 const RESERVED = ('break case catch class const continue debugger default delete do ' +
   'else enum export extends false finally for function if import in instanceof new ' +

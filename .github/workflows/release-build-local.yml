@@ -44,8 +44,8 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          for x in classic/ch_oetiker_report_spam_ham_classic.xml modern/ch_oetiker_report_spam_ham_modern.xml; do
-            grep -q "^<zimlet name=\"[a-z_]*\" version=\"$VERSION\"" "$x" || {
+          for x in classic/ch_oetiker_report_spamham.xml modern/oetikerch-zimlet-report-spamham.xml; do
+            grep -q "^<zimlet name=\"[a-z_-]*\" version=\"$VERSION\"" "$x" || {
               echo "::error::$x does not carry version $VERSION"
               exit 1
             }

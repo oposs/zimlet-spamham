@@ -35,8 +35,8 @@ The two clients need two zimlets:
 
 | Client | Zimlet | Package |
 |---|---|---|
-| Classic | `ch_oetiker_report_spam_ham_classic` | `ch_oetiker_report_spam_ham_classic.zip` |
-| Modern | `ch_oetiker_report_spam_ham_modern` | `ch_oetiker_report_spam_ham_modern.zip` |
+| Classic | `ch_oetiker_report_spamham` | `ch_oetiker_report_spamham.zip` |
+| Modern | `oetikerch-zimlet-report-spamham` | `oetikerch-zimlet-report-spamham.zip` |
 
 ## Install
 
@@ -126,8 +126,8 @@ after such an upgrade configure the values again.
 
 ## Remove
 
-    zmzimletctl undeploy ch_oetiker_report_spam_ham_classic
-    zmzimletctl undeploy ch_oetiker_report_spam_ham_modern
+    zmzimletctl undeploy ch_oetiker_report_spamham
+    zmzimletctl undeploy oetikerch-zimlet-report-spamham
 
 ## License
 

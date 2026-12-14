@@ -88,7 +88,7 @@ const zimletEntry = (name, props) => ({
 test('config: our entry is used, others are ignored', () => {
   const account = { zimlets: { zimlet: [
     zimletEntry('other', [{ name: 'reportAddress', content: 'no@example.ch' }]),
-    zimletEntry('ch_oetiker_report_spam_ham_modern', [{ name: 'reportAddress', content: 'spam@example.ch' }])
+    zimletEntry('oetikerch-zimlet-report-spamham', [{ name: 'reportAddress', content: 'spam@example.ch' }])
   ] } };
   assert.equal(readConfig(account, core).reportAddress, 'spam@example.ch');
   assert.equal(readConfig({ zimlets: { zimlet: [zimletEntry('other', [{ name: 'reportAddress', content: 'no@x' }])] } }, core).reportAddress,
@@ -121,7 +121,7 @@ function fakeContext(opts) {
     getAccount: () => ({
       name: 'a@example.ch',
       prefs: { zimbraPrefLocale: opts.locale || 'en_US' },
-      zimlets: { zimlet: [zimletEntry('ch_oetiker_report_spam_ham_modern', opts.props ||
+      zimlets: { zimlet: [zimletEntry('oetikerch-zimlet-report-spamham', opts.props ||
         [{ name: 'reportAddress', content: 'spam@example.ch' }, { name: 'reportTeam', content: 'Example Spam Desk' }])] }
     }),
     getApolloClient: () => opts.apollo || { refetchQueries: (o) => { refetch.push(o); return Promise.resolve(); } },
@@ -279,7 +279,7 @@ test('readConfig applies reportByDomain for the account', () => {
   const core = require('../core/zsr-core.js');
   const account = {
     name: 'x@example.org',
-    zimlets: { zimlet: [zimletEntry('ch_oetiker_report_spam_ham_modern', [
+    zimlets: { zimlet: [zimletEntry('oetikerch-zimlet-report-spamham', [
       { name: 'reportByDomain', content: 'example.org abuse@example.org Org Team' }])] }
   };
   const cfg = readConfig(account, core);

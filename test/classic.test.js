@@ -39,7 +39,7 @@ function load() {
   vm.runInContext(fs.readFileSync(
     path.join(__dirname, '..', 'core', 'zsr-core.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(
-    path.join(__dirname, '..', 'classic', 'ch_oetiker_report_spam_ham_classic.js'), 'utf8'), ctx);
+    path.join(__dirname, '..', 'classic', 'ch_oetiker_report_spamham.js'), 'utf8'), ctx);
   return ctx;
 }
 
@@ -67,7 +67,7 @@ function app(name) {
 
 function run(appObj, viewId) {
   const ctx = load();
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   const tb = fakeToolbar();
   h.initializeToolbar(appObj, tb, {}, viewId);
   return tb;
@@ -88,7 +88,7 @@ test('no button in compose or contacts views', () => {
 
 test('button is created only once per toolbar', () => {
   const ctx = load();
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   const tb = fakeToolbar();
   h.initializeToolbar(app('Mail'), tb, {}, 'CLV-main');
   h.initializeToolbar(app('Mail'), tb, {}, 'CLV-main');
@@ -125,7 +125,7 @@ test('SOAP goes through the client request manager', async () => {
   const sent = withSendRequest(ctx, function () {
     return { body: { GetMsgResponse: { m: [{ id: '1' }] } } };
   });
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   const body = { _jsns: 'urn:zimbraMail', m: { id: '1' } };
   const resp = await h._transport().soap('GetMsgRequest', body);
   assert.deepEqual(resp, { m: [{ id: '1' }] });
@@ -141,7 +141,7 @@ test('SOAP fault rejects and suppresses the Zimbra error dialog', async () => {
   const sent = withSendRequest(ctx, function () {
     return { fault: { code: 'mail.NO_SUCH_MSG', msg: 'no such message: 9' } };
   });
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   await assert.rejects(h._transport().soap('GetMsgRequest', {}), /no such message: 9/);
   assert.equal(sent.handled, true);
 });
@@ -151,7 +151,7 @@ test('expired session is left to Zimbra (login dialog)', async () => {
   const sent = withSendRequest(ctx, function () {
     return { fault: { code: 'service.AUTH_EXPIRED', msg: 'auth credentials have expired' } };
   });
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   await assert.rejects(h._transport().soap('GetMsgRequest', {}), /expired/);
   assert.equal(sent.handled, false);
 });
@@ -160,7 +160,7 @@ test('info goes through displayStatusMessage, warnings keep their level', () => 
   const ctx = load();
   const shown = [];
   ctx.appCtxt.setStatusMsg = function (m, level) { shown.push(['set', m, level]); };
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   h.displayStatusMessage = function (m) { shown.push(['display', m]); };
   h._status('ok', ctx.ZmStatusView.LEVEL_INFO);
   h._status('bad', ctx.ZmStatusView.LEVEL_WARNING);
@@ -207,7 +207,7 @@ function setup(opts) {
     }
     return { body: {} };
   });
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   const config = opts.config || { reportAddress: 'spam@example.ch', reportTeam: 'Example Spam Desk' };
   h.getConfig = function (name) { return config[name] || ''; };
   h.getMessage = function (k) { return (opts.messages || {})[k] || k; };
@@ -415,7 +415,7 @@ test('upload sends the content type and a safe file name', async () => {
     headers = opts.headers;
     return Promise.resolve({ ok: true, text: function () { return Promise.resolve("200,'null',[{\"aid\":\"a\"}]"); } });
   };
-  const h = new ctx.ch_oetiker_report_spam_ham_classic_HandlerObject();
+  const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   await h._transport().upload(new Uint8Array(0), 'ham-"a\\b\r\n.eml', 'text/rfc822-headers');
   assert.equal(headers['Content-Disposition'], 'attachment; filename="ham-_a_b__.eml"');
   assert.equal(headers['Content-Type'], 'text/rfc822-headers');
@@ -426,7 +426,7 @@ test('upload sends the content type and a safe file name', async () => {
 
 test('_readConfig reads every property and applies reportByDomain', () => {
   const ctx = load();
-  const H = ctx.ch_oetiker_report_spam_ham_classic_HandlerObject;
+  const H = ctx.ch_oetiker_report_spamham_HandlerObject;
   const keys = vm.runInContext('Object.keys(ZsrCore.DEFAULTS)', ctx);
   assert.deepEqual(Array.prototype.slice.call(H.CONFIG_NAMES).sort(), Array.prototype.slice.call(keys).sort());
   ctx.appCtxt.getActiveAccount = function () { return { name: 'x@example.org' }; };

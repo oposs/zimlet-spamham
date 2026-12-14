@@ -71,7 +71,7 @@ test('modern template has the classic global block', () => {
 
 test('modern template name and version', () => {
   const m = /<zimletConfig name="([^"]+)" version="([^"]+)"/.exec(MODERN);
-  assert.equal(m[1], 'ch_oetiker_report_spam_ham_modern');
+  assert.equal(m[1], 'oetikerch-zimlet-report-spamham');
   const sha = crypto.createHash('sha256')
     .update(/<global>[\s\S]*<\/global>/.exec(MODERN)[0]).digest('hex');
   assert.equal(SHIPPED_MODERN[m[2]], sha);
