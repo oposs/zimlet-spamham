@@ -15,7 +15,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- The last line of the dialog reads "OP · v<version>" instead of
+  "OETIKER+PARTNER · v<version>", still linked to https://www.oetiker.ch.
+
 ### Fixed
+
+- The commands to enable the zimlets per COS, printed by the package and
+  shown in the README and docs/INSTALL.md, now give the zimlet names with
+  the `+` prefix: `+zimbraZimletAvailableZimlets +ch_oetiker_report_spamham`.
 
 ## 1.0.0 - 2026-12-14
 

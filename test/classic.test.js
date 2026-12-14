@@ -456,7 +456,7 @@ test('classic dialog shows the brand footer', () => {
   const h = new ctx.ch_oetiker_report_spamham_HandlerObject();
   h._showDialog({ title: 'T', text: 'x', headersOnly: 'H', wholeMail: 'W', cancel: 'C', send: 'S' }, () => {});
   const core = require('../core/zsr-core.js');
-  const footer = '<p class="ZhrBrand"><a href="https://www.oetiker.ch" target="_blank" rel="noopener noreferrer">OETIKER+PARTNER</a> &middot; v' +
+  const footer = '<p class="ZhrBrand"><a href="https://www.oetiker.ch" target="_blank" rel="noopener noreferrer">OP</a> &middot; v' +
     core.VERSION + '</p>';
   assert.ok(html.includes(footer), html);
   assert.ok(html.indexOf(footer) > html.indexOf('ZhrChoice'));

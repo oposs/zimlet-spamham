@@ -116,6 +116,8 @@ test('postinstall: first install', () => {
   assert.ok(order.every((i) => i >= 0), r.log.join('\n'));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(r.out, /X-ZSR-Type/);
+  // COS values carry the + prefix, as Zimbra writes them
+  assert.ok(r.out.includes(`+zimbraZimletAvailableZimlets +${CLASSIC} +zimbraZimletAvailableZimlets +${MODERN}`), r.out);
 });
 
 test('postinstall: upgrade keeps COS default', () => {

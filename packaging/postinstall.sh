@@ -68,7 +68,7 @@ Next steps (see $DOC):
   allow the report headers (once per installation):
     su - zimbra -c 'zmprov mcf +zimbraCustomMimeHeaderNameAllowed X-ZSR-Type +zimbraCustomMimeHeaderNameAllowed X-ZSR-Domain +zimbraCustomMimeHeaderNameAllowed X-ZSR-Server'
   enable the zimlets per COS:
-    su - zimbra -c 'zmprov mc <cos> +zimbraZimletAvailableZimlets ch_oetiker_report_spamham +zimbraZimletAvailableZimlets oetikerch-zimlet-report-spamham'
+    su - zimbra -c 'zmprov mc <cos> +zimbraZimletAvailableZimlets +ch_oetiker_report_spamham +zimbraZimletAvailableZimlets +oetikerch-zimlet-report-spamham'
   change the report settings later: oposs-spamham-setup
 MSG
 }

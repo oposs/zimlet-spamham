@@ -33,8 +33,10 @@ test('the handler can be constructed with new', { skip: !fs.existsSync(BUILD) &&
 test('modern bundle carries the brand footer', { skip: !fs.existsSync(BUILD) && 'no build (run make modern)' }, () => {
   const js = fs.readFileSync(BUILD, 'utf8');
   const core = require('../core/zsr-core.js');
-  for (const s of ['https://www.oetiker.ch', 'OETIKER+PARTNER', 'noopener noreferrer', core.VERSION]) {
+  for (const s of ['https://www.oetiker.ch', 'noopener noreferrer', core.VERSION]) {
     assert.ok(js.includes(s), s);
   }
   assert.match(js, /" · v"/);
+  assert.match(js, /name:\s*["']OP["']/);
+  assert.ok(!js.includes('OETIKER+PARTNER'));
 });
