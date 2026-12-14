@@ -34,11 +34,24 @@
   ],
   "release_assets": [
     "ch_oetiker_report_spamham.zip",
-    "oetikerch-zimlet-report-spamham.zip"
+    "oetikerch-zimlet-report-spamham.zip",
+    "oposs-spamham-zimbra_*_all.deb",
+    "oposs-spamham-zimbra-*.noarch.rpm"
   ],
   "dependabot": {
     "npm": [
       "/modern"
     ]
+  },
+  "gitea_packages": {
+    "url": "https://gitea.oetiker.ch",
+    "owner": "oposs",
+    "debian": {
+      "distribution": "stable",
+      "component": "main"
+    },
+    "rpm": {
+      "group": ""
+    }
   }
 }
