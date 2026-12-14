@@ -141,6 +141,36 @@ Behaviour (port from `~/checkouts/zimlet-outofoffice/packaging/`, read those fil
 - [ ] **Step 5: Build** `taskset -c 0-3 make package`, then `dpkg-deb -c dist/oposs-spamham-zimbra_*_all.deb` and `rpm -qlp dist/oposs-spamham-zimbra-*.noarch.rpm` (or `podman run` with an rpm image if rpm is missing) — expected: both zips under `/usr/share/oposs-spamham-zimbra/`, `/etc/oposs-spamham-zimbra/`, docs; `dpkg-deb -I` lists `postinst` and `prerm`.
 - [ ] **Step 6: Commit** `Package the zimlets as oposs-spamham-zimbra (.deb and .rpm)`.
 
+### Task 5b: Ask for the settings at install
+
+**Files:**
+- Create: `packaging/spamham-lib.sh` (installed as `/usr/share/oposs-spamham-zimbra/spamham-lib.sh`), `packaging/oposs-spamham-setup` (installed as `/usr/sbin/oposs-spamham-setup`, 0755), `packaging/debian/templates`, `packaging/debian/config`, `packaging/postremove.sh`
+- Modify: `packaging/nfpm.yaml` (contents for the lib, the setup command, both `config_template.xml` copies as `/usr/share/oposs-spamham-zimbra/templates/<name>.xml`; `deb.scripts.templates`/`deb.scripts.config`; `postremove`), `packaging/postinstall.sh`, `packaging/build-packages.sh` (stage the two templates)
+- Test: `test/packaging.test.js`
+
+**Interfaces:**
+- `spamham-lib.sh` (POSIX sh + awk; sourced): `spamham_read <file> <property>` prints the property value (empty if file or property missing); `spamham_write <template> <file> <address> <team> <server>` writes `<file>` (mode 0644) from `<template>`, keeping every property value present in an existing `<file>`, then setting `reportAddress`/`reportTeam`/`serverName` to the given values, XML-escaping `&`, `<`, `>`, `"`. Multi-line values (`hamStripSubject`) are carried over unchanged.
+- debconf questions (type `string`): `oposs-spamham-zimbra/report_address` (priority high), `oposs-spamham-zimbra/report_team` (medium), `oposs-spamham-zimbra/server_name` (medium).
+- `postinstall.sh` before the deploy loop: if `$DEBCONF_CONFMODULE` (default `/usr/share/debconf/confmodule`) exists and `DPKG_MAINTSCRIPT_PACKAGE` is set, source it, `db_get` the three answers; non-empty address → `spamham_write` both files; empty → print `No report address given; run oposs-spamham-setup`. Without debconf and without files: print `Run oposs-spamham-setup to set the report address`. Paths of lib and templates under `$SPAMHAM_SHARE`.
+- `packaging/debian/config`: for each question with no `seen` flag, `db_set` the default from `spamham_read` of the Classic file in `$SPAMHAM_ETC`; `db_input` + `db_go`.
+- `oposs-spamham-setup [--etc DIR]`: reads answers from stdin with prompts on stderr, defaults shown in brackets from the existing Classic file; repeats the address prompt until non-empty (EOF → exit 1, nothing written); writes both files; if Zimbra present, `zmzimletctl configure` both and `zmprov fc zimlet`.
+- `postremove.sh`: `purge` only → remove the two files in `$SPAMHAM_ETC` and, when the confmodule exists, `db_purge`. Anything else: nothing.
+
+- [ ] **Step 1: Write tests** in `test/packaging.test.js`:
+  - `lib: writes a new file from the template`: template = `classic/config_template.xml` (name already `ch_oetiker_report_spamham`), address `spam@example.org`, team `A & B`, server empty → file has `<property name="reportAddress">spam@example.org</property>`, `<property name="reportTeam">A &amp; B</property>`, the template's `hamStripSubject` block verbatim, and the template's `version="..."`.
+  - `lib: keeps other values of an existing file`: existing file with `reportByDomain` = `example.ch:desk@example.ch` and an older `version="0.1.9"` → output keeps that `reportByDomain`, carries the template's version.
+  - `lib: spamham_read` returns `spam@example.org` from that file and empty for a missing file.
+  - `setup: asks and writes both files`: stdin `"\nspam@example.org\nDesk\n\n"` (first empty address rejected) → both files in `--etc` dir with the address, exit 0, stderr shows the prompt twice for the address; with Zimbra stub present the log has `configure` for both files and `fc zimlet`.
+  - `setup: EOF without address` → exit 1, no files.
+  - `postinstall: debconf answers are written` (fake confmodule defining `db_get` that sets `RET` from `FAKE_<NAME>` env vars, `DPKG_MAINTSCRIPT_PACKAGE=oposs-spamham-zimbra`) → both files written, then `configure` after each deploy.
+  - `postinstall: empty debconf address` → no files, stdout contains `oposs-spamham-setup`, exit 0.
+  - `postremove: purge removes the files`, `postremove: remove keeps them`.
+- [ ] **Step 2: Run** `node --test test/packaging.test.js` — expected the new tests FAIL.
+- [ ] **Step 3: Implement** the files per the interfaces.
+- [ ] **Step 4: Run** `taskset -c 0-3 make test` — expected pass.
+- [ ] **Step 5: End-to-end check** in a container: `taskset -c 0-3 make package`; `podman run --rm --cpus=4 -v $PWD/dist:/d:ro docker.io/library/ubuntu:24.04 sh -c 'apt-get update -qq && apt-get install -y -qq debconf-utils >/dev/null && printf "oposs-spamham-zimbra oposs-spamham-zimbra/report_address string spam@example.org\n" | debconf-set-selections && DEBIAN_FRONTEND=noninteractive apt-get install -y /d/oposs-spamham-zimbra_*_all.deb && cat /etc/oposs-spamham-zimbra/*.xml && apt-get purge -y oposs-spamham-zimbra && ls /etc/oposs-spamham-zimbra'` — expected: both files with the address (no Zimbra → manual steps printed), after purge no xml files. Same with `rockylinux:9` and `dnf install` of the rpm — expected install succeeds and prints `oposs-spamham-setup`.
+- [ ] **Step 6: Commit** `Ask for the report settings during installation`.
+
 ### Task 6: Release flow
 
 **Files:**
@@ -161,7 +191,7 @@ Behaviour (port from `~/checkouts/zimlet-outofoffice/packaging/`, read those fil
 - Create: `docs/INSTALL.md`
 - Modify: `README.md`, `CHANGES.md`, `docs/maintainer-notes.md`
 
-- [ ] **Step 1: Write `docs/INSTALL.md`** (shipped in the package): add the apt repository (key URL, `stable main` line as in outofoffice's README) / dnf repo file; `apt install oposs-spamham-zimbra`; what postinstall does; the config files in `/etc/oposs-spamham-zimbra/` (copy `config_template.xml` from the zip, `reportAddress`, `reportTeam`, then `apt reinstall` or `zmzimletctl configure`); COS enabling; the three headers; upgrade (config re-applied automatically); removal; switching from the old zimlet names (`zmzimletctl undeploy ch_oetiker_report_spam_ham_classic` / `_modern`, remove them from the COS lists). Example addresses only.
+- [ ] **Step 1: Write `docs/INSTALL.md`** (shipped in the package): add the apt repository (key URL, `stable main` line as in outofoffice's README) / dnf repo file; `apt install oposs-spamham-zimbra`; what postinstall does; the install questions (debconf, preseeding with `debconf-set-selections`), `oposs-spamham-setup` (rpm, later changes), the files in `/etc/oposs-spamham-zimbra/` and which properties to edit there by hand; COS enabling; the three headers; upgrade (config re-applied automatically); removal; switching from the old zimlet names (`zmzimletctl undeploy ch_oetiker_report_spam_ham_classic` / `_modern`, remove them from the COS lists). Example addresses only.
 - [ ] **Step 2: README**: install section points to the package and `docs/INSTALL.md`; manual zip deploy stays as the alternative with the new names; mention the footer.
 - [ ] **Step 3: CHANGES.md** under `[Unreleased]`: `### New` — package `oposs-spamham-zimbra` (.deb/.rpm, gitea.oetiker.ch), config files in `/etc/oposs-spamham-zimbra/` applied on every install, OETIKER+PARTNER footer with version. `### Changed` — the zimlets are renamed; an existing installation gets two new zimlets and must undeploy the old ones by hand (see `docs/INSTALL.md`).
 - [ ] **Step 4: maintainer notes**: version lives in `core/zsr-core.js` too; packaging and its test harness; nfpm via podman.

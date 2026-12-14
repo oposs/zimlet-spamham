@@ -78,6 +78,33 @@ by hand. Silent on `abort-*`.
    enable the zimlets per COS, set `zimbraCustomMimeHeaderNameAllowed`
    (`X-ZSR-Type`, `X-ZSR-Domain`, `X-ZSR-Server`).
 
+### Settings asked at install
+
+Decided with the user: the installation asks for the settings that go into
+the XML files.
+
+- Asked: report address (`reportAddress`, required), team name
+  (`reportTeam`, optional), server name (`serverName`, optional, empty =
+  host name). Asked once; both zimlet files get the same values. All other
+  properties keep their template value or the value already in the file.
+- .deb: debconf (`packaging/debian/templates`, `packaging/debian/config`).
+  The config script takes its defaults from the existing files in
+  `/etc/oposs-spamham-zimbra/`, so the files stay the source of truth.
+  Values can be preseeded (`debconf-set-selections`, the oposs.packages
+  role's `debconf`). Not asked again on upgrade; `dpkg-reconfigure
+  oposs-spamham-zimbra` asks again.
+- .rpm: rpm scriptlets cannot ask. Both packages ship
+  `/usr/sbin/oposs-spamham-setup`, which asks the same three questions on
+  the terminal, writes both files and applies them when Zimbra is present.
+  The rpm postinstall prints that command when no file exists yet.
+- File writer (shared shell/awk library in the package): renders each file
+  from the shipped `config_template.xml` of that zimlet (so name and config
+  version are current), keeps the value of every property already in the
+  existing file, then sets the answered values. Values are XML-escaped.
+- Empty report address: no file is written, postinstall warns; the zimlet
+  stays without address (deployed, in no COS on first install).
+- deb purge removes the two files and the debconf answers.
+
 ### preremove (deb `remove`, rpm erase only)
 
 Undeploy both zimlets and remove them from `zimbraZimletAvailableZimlets` of
