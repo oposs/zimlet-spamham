@@ -29,3 +29,12 @@ test('the handler can be constructed with new', { skip: !fs.existsSync(BUILD) &&
   assert.equal(typeof h, 'function');
   assert.doesNotThrow(() => { try { new h({ styles: { set() {} }, plugins: { register() {} } }); } catch (e) { if (/not a constructor/.test(e.message)) throw e; } });
 });
+
+test('modern bundle carries the brand footer', { skip: !fs.existsSync(BUILD) && 'no build (run make modern)' }, () => {
+  const js = fs.readFileSync(BUILD, 'utf8');
+  const core = require('../core/zsr-core.js');
+  for (const s of ['https://www.oetiker.ch', 'OETIKER+PARTNER', 'noopener noreferrer', core.VERSION]) {
+    assert.ok(js.includes(s), s);
+  }
+  assert.match(js, /" · v"/);
+});

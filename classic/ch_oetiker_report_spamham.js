@@ -3,32 +3,32 @@
  * ZsrCore; this file adds the button, the dialog and the transport.
  */
 
-function ch_oetiker_report_spam_ham_classic_HandlerObject() {
+function ch_oetiker_report_spamham_HandlerObject() {
 }
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype = new ZmZimletBase();
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype.constructor = ch_oetiker_report_spam_ham_classic_HandlerObject;
+ch_oetiker_report_spamham_HandlerObject.prototype = new ZmZimletBase();
+ch_oetiker_report_spamham_HandlerObject.prototype.constructor = ch_oetiker_report_spamham_HandlerObject;
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.OP = 'ZHR_REPORT';
-ch_oetiker_report_spam_ham_classic_HandlerObject.CONFIG_NAMES =
+ch_oetiker_report_spamham_HandlerObject.OP = 'ZHR_REPORT';
+ch_oetiker_report_spamham_HandlerObject.CONFIG_NAMES =
     ['reportAddress', 'reportTeam', 'reportByDomain', 'serverName', 'hamStripHeaders', 'hamStripSubject'];
-ch_oetiker_report_spam_ham_classic_HandlerObject.VIEWS = ['VIEW_CONVLIST', 'VIEW_TRAD', 'VIEW_CONV', 'VIEW_MSG'];
+ch_oetiker_report_spamham_HandlerObject.VIEWS = ['VIEW_CONVLIST', 'VIEW_TRAD', 'VIEW_CONV', 'VIEW_MSG'];
 
 // Message keys of the properties files; ZsrCore.STRINGS_EN is the fallback.
-ch_oetiker_report_spam_ham_classic_HandlerObject.STRING_KEYS = [
+ch_oetiker_report_spamham_HandlerObject.STRING_KEYS = [
     'titleSpam', 'titleHam', 'titleMixed', 'textOne', 'textMany', 'headersOnly',
     'wholeMail', 'cancel', 'send', 'doneSpam', 'doneHam', 'uncleaned', 'failed',
     'hintStored', 'hintSent', 'nothing', 'busy', 'errorPrefix', 'button', 'tooltip',
     'textOneNoTeam', 'textManyNoTeam', 'tooltipNoTeam', 'noAddress'
 ];
-ch_oetiker_report_spam_ham_classic_HandlerObject.DEFAULT_LABELS = {
+ch_oetiker_report_spamham_HandlerObject.DEFAULT_LABELS = {
     button: 'Send SPAM|HAM',
     tooltip: 'Send this mail to the {team} as SPAM, or as HAM when it is in Junk',
     tooltipNoTeam: 'Send this mail as SPAM, or as HAM when it is in Junk'
 };
 
 // Content-Disposition of an upload; non-ASCII names per RFC 2231.
-ch_oetiker_report_spam_ham_classic_HandlerObject.contentDisposition = function (filename) {
+ch_oetiker_report_spamham_HandlerObject.contentDisposition = function (filename) {
     var name = String(filename).replace(/[\r\n]/g, '_');
     var ascii = name.replace(/["\\]|[^\x20-\x7e]/g, '_');
     var header = 'attachment; filename="' + ascii + '"';
@@ -41,8 +41,8 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.contentDisposition = function (
     return header;
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._strings = function () {
-    var H = ch_oetiker_report_spam_ham_classic_HandlerObject;
+ch_oetiker_report_spamham_HandlerObject.prototype._strings = function () {
+    var H = ch_oetiker_report_spamham_HandlerObject;
     var out = {};
     for (var i = 0; i < H.STRING_KEYS.length; i++) {
         var key = H.STRING_KEYS[i];
@@ -61,10 +61,10 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._strings = function (
     return out;
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype.initializeToolbar =
+ch_oetiker_report_spamham_HandlerObject.prototype.initializeToolbar =
 function (app, toolbar, controller, viewId) {
     var self = this;
-    var H = ch_oetiker_report_spam_ham_classic_HandlerObject;
+    var H = ch_oetiker_report_spamham_HandlerObject;
     // app is the ZmApp object; the mail list and message view types are
     // enough to tell a mail toolbar.
     var viewType = appCtxt.getViewTypeFromId(viewId);
@@ -97,7 +97,7 @@ function (app, toolbar, controller, viewId) {
 };
 
 // Selected items; in the message view the shown message.
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._selected = function (controller) {
+ch_oetiker_report_spamham_HandlerObject.prototype._selected = function (controller) {
     var sel = controller && controller.getSelection ? controller.getSelection() : null;
     var out = [];
     var i;
@@ -117,7 +117,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._selected = function 
     return out;
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._openMsg = function (controller) {
+ch_oetiker_report_spamham_HandlerObject.prototype._openMsg = function (controller) {
     try {
         return controller && controller.getMsg ? controller.getMsg() : null;
     } catch (e) {
@@ -129,7 +129,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._openMsg = function (
  * Items for ZsrCore.classify. A conversation counts as the message open in
  * the reading pane when that message belongs to it.
  */
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._items = function (controller) {
+ch_oetiker_report_spamham_HandlerObject.prototype._items = function (controller) {
     var sel = this._selected(controller);
     var open = this._openMsg(controller);
     var items = [];
@@ -153,24 +153,24 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._items = function (co
  * change (ZmMailListController._resetOperations); parent is the toolbar or
  * action menu being reset.
  */
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype.onZmMailListController_resetOperations =
+ch_oetiker_report_spamham_HandlerObject.prototype.onZmMailListController_resetOperations =
 function (controller, parent) {
-    var op = parent && parent.getOp ? parent.getOp(ch_oetiker_report_spam_ham_classic_HandlerObject.OP) : null;
+    var op = parent && parent.getOp ? parent.getOp(ch_oetiker_report_spamham_HandlerObject.OP) : null;
     if (op) {
         op.setEnabled(!this._busy && this._selected(controller).length > 0);
     }
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._readConfig = function () {
+ch_oetiker_report_spamham_HandlerObject.prototype._readConfig = function () {
     var props = {};
-    var names = ch_oetiker_report_spam_ham_classic_HandlerObject.CONFIG_NAMES;
+    var names = ch_oetiker_report_spamham_HandlerObject.CONFIG_NAMES;
     for (var i = 0; i < names.length; i++) {
         props[names[i]] = this.getConfig(names[i]);
     }
     return ZsrCore.parseConfig(props, appCtxt.getActiveAccount().name);
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._transport = function () {
+ch_oetiker_report_spamham_HandlerObject.prototype._transport = function () {
     // SOAP through the client's request manager, as the Zimlet guide
     // shows: it adds auth and CSRF, and processes the change notifications
     // of each response, so the mail list follows the moves.
@@ -218,7 +218,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._transport = function
             credentials: 'same-origin',
             headers: {
                 'Content-Type': contentType || 'message/rfc822',
-                'Content-Disposition': ch_oetiker_report_spam_ham_classic_HandlerObject.contentDisposition(filename),
+                'Content-Disposition': ch_oetiker_report_spamham_HandlerObject.contentDisposition(filename),
                 'X-Zimbra-Csrf-Token': window.csrfToken
             },
             body: bytes
@@ -238,7 +238,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._transport = function
 // displayStatusMessage (ZmZimletBase) takes no level, so warnings and
 // errors keep appCtxt.setStatusMsg with theirs. The toast renders HTML and
 // error texts come from the server, so they are escaped.
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._status = function (msg, level) {
+ch_oetiker_report_spamham_HandlerObject.prototype._status = function (msg, level) {
     msg = AjxStringUtil.htmlEncode(String(msg));
     if (level === ZmStatusView.LEVEL_INFO) {
         this.displayStatusMessage(msg);
@@ -247,7 +247,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._status = function (m
     }
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._setBusy = function (busy) {
+ch_oetiker_report_spamham_HandlerObject.prototype._setBusy = function (busy) {
     this._busy = busy;
     var buttons = this._buttons || [];
     for (var i = 0; i < buttons.length; i++) {
@@ -260,7 +260,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._setBusy = function (
  * Calls onSend('full'|'headers') when the user presses Send; Cancel or
  * closing the dialog calls nothing.
  */
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._showDialog = function (model, onSend) {
+ch_oetiker_report_spamham_HandlerObject.prototype._showDialog = function (model, onSend) {
     var enc = AjxStringUtil.htmlEncode;
     var name = Dwt.getNextId('ZhrContent_');
     var headersId = name + '_headers';
@@ -278,7 +278,11 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._showDialog = functio
         enc(model.headersOnly) + '</label> ' +
         '<label><input type="radio" name="' + name + '" id="' + wholeId + '" checked> ' +
         enc(model.wholeMail) + '</label>' +
-        '</p></div>');
+        '</p>' +
+        '<p class="ZhrBrand"><a href="' + enc(ZsrCore.BRAND.url) +
+        '" target="_blank" rel="noopener noreferrer">' + enc(ZsrCore.BRAND.name) +
+        '</a> &middot; v' + enc(ZsrCore.VERSION) + '</p>' +
+        '</div>');
     dialog.getButton(DwtDialog.OK_BUTTON).setText(model.send);
     dialog.getButton(DwtDialog.CANCEL_BUTTON).setText(model.cancel);
     dialog.setButtonListener(DwtDialog.OK_BUTTON, new AjxListener(null, function () {
@@ -295,7 +299,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._showDialog = functio
     dialog.popup();
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._onReport = function (controller) {
+ch_oetiker_report_spamham_HandlerObject.prototype._onReport = function (controller) {
     var self = this;
     var s = this._strings();
     function fail(e) {
@@ -359,7 +363,7 @@ ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._onReport = function 
     }, fail);
 };
 
-ch_oetiker_report_spam_ham_classic_HandlerObject.prototype._send =
+ch_oetiker_report_spamham_HandlerObject.prototype._send =
 function (transport, cfg, ctx, entries, content, s) {
     var self = this;
     function fail(e) {

@@ -3,6 +3,8 @@ import { useState, useCallback } from 'preact/hooks';
 import { ModalDialog } from '@zimbra-client/components';
 import style from './style.less';
 
+const core = require('../../../../core/zsr-core.js');
+
 /*
  * Confirmation dialog. model: {title, text, headersOnly, wholeMail, cancel,
  * send}. onSend(content) gets 'full' or 'headers'; onClose closes it.
@@ -33,6 +35,10 @@ export default function ReportDialog({ model, onSend, onClose }) {
 					{' '}{model.wholeMail}
 				</label>
 			</div>
+			<p class={style.brand}>
+				<a href={core.BRAND.url} target="_blank" rel="noopener noreferrer">{core.BRAND.name}</a>
+				{' · v' + core.VERSION}
+			</p>
 		</ModalDialog>
 	);
 }

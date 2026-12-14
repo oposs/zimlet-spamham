@@ -1,0 +1,78 @@
+#!/bin/sh
+# oposs-spamham-setup [--etc DIR]
+#
+# Asks for the report address, the team name and the server name of the Send
+# SPAM|HAM zimlets, writes both settings files and, when Zimbra runs here,
+# applies them. The current values are the defaults; "-" clears an optional
+# value. Run as root.
+set -u
+
+ZIMBRA_HOME="${ZIMBRA_HOME:-/opt/zimbra}"
+SPAMHAM_SHARE="${SPAMHAM_SHARE:-/usr/share/oposs-spamham-zimbra}"
+SPAMHAM_ETC="${SPAMHAM_ETC:-/etc/oposs-spamham-zimbra}"
+
+if [ "${1:-}" = --etc ] && [ -n "${2:-}" ]; then
+    SPAMHAM_ETC="$2"
+elif [ $# -gt 0 ]; then
+    echo "usage: oposs-spamham-setup [--etc DIR]" >&2
+    exit 2
+fi
+
+. "$SPAMHAM_SHARE/spamham-lib.sh"
+
+CURRENT="$SPAMHAM_ETC/ch_oetiker_report_spamham.xml"
+
+# ask LABEL DEFAULT: sets REPLY to the answer or the default; fails on EOF.
+ask() {
+    if [ -n "$2" ]; then
+        printf '%s [%s]: ' "$1" "$2" >&2
+    else
+        printf '%s: ' "$1" >&2
+    fi
+    IFS= read -r REPLY || return 1
+    [ -n "$REPLY" ] || REPLY="$2"
+    [ "$REPLY" != - ] || REPLY=
+    return 0
+}
+
+default="$(spamham_read "$CURRENT" reportAddress)"
+address=
+while [ -z "$address" ]; do
+    if ! ask "Report address (receives the SPAM and HAM reports)" "$default"; then
+        echo >&2
+        echo "No report address given; nothing written." >&2
+        exit 1
+    fi
+    case "$REPLY" in
+        *@*) address="$REPLY" ;;
+        "") ;;
+        *) echo "Not a mail address: $REPLY" >&2 ;;
+    esac
+done
+ask "Team name shown in the dialog (optional, - for none)" "$(spamham_read "$CURRENT" reportTeam)" || REPLY=
+team="$REPLY"
+ask "Server name in the report (optional, empty: host name)" "$(spamham_read "$CURRENT" serverName)" || REPLY=
+server="$REPLY"
+
+for name in $SPAMHAM_ZIMLETS; do
+    if ! spamham_write "$SPAMHAM_SHARE/templates/$name.xml" "$SPAMHAM_ETC/$name.xml" "$address" "$team" "$server"; then
+        echo "Could not write $SPAMHAM_ETC/$name.xml." >&2
+        exit 1
+    fi
+    echo "Wrote $SPAMHAM_ETC/$name.xml."
+done
+
+if [ ! -x "$ZIMBRA_HOME/bin/zmzimletctl" ] || ! id zimbra >/dev/null 2>&1; then
+    echo "No Zimbra installation found; the files are applied at the next package installation."
+    exit 0
+fi
+status=0
+for name in $SPAMHAM_ZIMLETS; do
+    if ! su - zimbra -c "zmzimletctl configure $SPAMHAM_ETC/$name.xml" >/dev/null 2>&1; then
+        echo "Could not apply $SPAMHAM_ETC/$name.xml; run: su - zimbra -c 'zmzimletctl configure $SPAMHAM_ETC/$name.xml'" >&2
+        status=1
+    fi
+done
+su - zimbra -c 'zmprov fc zimlet' >/dev/null 2>&1 || true
+[ "$status" -ne 0 ] || echo "Settings applied. Users see them after reloading the web client."
+exit "$status"

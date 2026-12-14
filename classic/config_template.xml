@@ -1,4 +1,4 @@
-<zimletConfig name="ch_oetiker_report_spam_ham_classic" version="0.1.10">
+<zimletConfig name="ch_oetiker_report_spamham" version="0.1.10">
     <global>
         <property name="reportAddress"></property>
         <property name="reportTeam"></property>

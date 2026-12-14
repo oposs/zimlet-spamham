@@ -1,0 +1,17 @@
+Template: oposs-spamham-zimbra/report_address
+Type: string
+Description: Report address for Send SPAM|HAM:
+ The mail address that receives the SPAM and HAM reports of the users,
+ for example spam@example.org. Leave it empty to set it later with
+ oposs-spamham-setup; until then the zimlets send nothing.
+
+Template: oposs-spamham-zimbra/report_team
+Type: string
+Description: Team name shown in the dialog (optional):
+ The dialog reads "This mail will be sent to the <team> (<address>)".
+ Leave it empty to name only the address.
+
+Template: oposs-spamham-zimbra/server_name
+Type: string
+Description: Server name written into the report (optional):
+ Leave it empty to use the host name of the web client.

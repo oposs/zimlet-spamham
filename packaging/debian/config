@@ -1,0 +1,24 @@
+#!/bin/sh
+# debconf questions of oposs-spamham-zimbra. The settings files in
+# /etc/oposs-spamham-zimbra are the source of truth: when they exist, their
+# values replace the stored answers before asking, so a file edited by hand
+# is not overwritten with an old answer. Answers already seen are not asked
+# again; dpkg-reconfigure asks them all.
+set -e
+. /usr/share/debconf/confmodule
+
+FILE=/etc/oposs-spamham-zimbra/ch_oetiker_report_spamham.xml
+LIB=/usr/share/oposs-spamham-zimbra/spamham-lib.sh
+
+# On a first install the library is not unpacked yet, and there is no file.
+if [ -r "$LIB" ] && [ -r "$FILE" ]; then
+    . "$LIB"
+    db_set oposs-spamham-zimbra/report_address "$(spamham_read "$FILE" reportAddress)"
+    db_set oposs-spamham-zimbra/report_team "$(spamham_read "$FILE" reportTeam)"
+    db_set oposs-spamham-zimbra/server_name "$(spamham_read "$FILE" serverName)"
+fi
+
+db_input high oposs-spamham-zimbra/report_address || true
+db_input medium oposs-spamham-zimbra/report_team || true
+db_input medium oposs-spamham-zimbra/server_name || true
+db_go || true

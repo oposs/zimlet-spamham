@@ -17,3 +17,12 @@
 .ZhrChoice label {
     margin-right: 1.2em;
 }
+.ZhrBrand {
+    margin-top: 0.8em !important;
+    font-size: 0.85em;
+    color: #777;
+    text-align: right;
+}
+.ZhrBrand a {
+    color: inherit;
+}

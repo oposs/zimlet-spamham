@@ -59,3 +59,32 @@ The release flow writes the release version into both `package.json`
 files and the `version` of both zimlet XML
 files (`.github/repo-infra.json`). The web client caches zimlets by that
 version, so every deployed package needs a new one.
+
+## Version in the core
+
+`core/zsr-core.js` carries `VERSION` for the dialog footer. The release
+flow writes it like the other version files (`.github/repo-infra.json`);
+`test/version.test.js` fails when it differs from `package.json` or a
+zimlet XML.
+
+## Package
+
+`packaging/` builds `oposs-spamham-zimbra` with nfpm in podman
+(`make package`), as `oposs/zimlet-outofoffice` does. postinstall deploys
+both zimlets, takes a newly deployed zimlet out of COS `default` (deploy
+puts it there) and applies the settings files in `/etc/oposs-spamham-zimbra/`
+right after each deploy: a raised config template version replaces the
+stored configuration on deploy, which before the package cost the report
+address on every such upgrade (0.10.0 rollout, 2026-11-27).
+
+The files are the source of truth. The debconf config script loads their
+values into debconf before asking, so a value edited by hand is not
+overwritten with an older answer on the next upgrade. rpm scriptlets have
+no terminal, so `oposs-spamham-setup` asks the same questions there.
+`spamham-lib.sh` writes a file from the shipped template (current name and
+config version) and keeps every property value of the old file.
+
+The scripts read `ZIMBRA_HOME`, `SPAMHAM_SHARE`, `SPAMHAM_ETC` and
+`DEBCONF_CONFMODULE` from the environment so `test/packaging.test.js` can
+run them against stand-in commands. The debconf path and the real dpkg/rpm
+behaviour were checked in ubuntu:24.04 and rockylinux:9 containers.

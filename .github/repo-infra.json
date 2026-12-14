@@ -14,25 +14,44 @@
       "verify": "^  \"version\": \"$VERSION\""
     },
     {
-      "path": "classic/ch_oetiker_report_spam_ham_classic.xml",
-      "pattern": "^<zimlet name=\"ch_oetiker_report_spam_ham_classic\" version=\"[^\"]*\"",
-      "replacement": "<zimlet name=\"ch_oetiker_report_spam_ham_classic\" version=\"$VERSION\"",
-      "verify": "^<zimlet name=\"ch_oetiker_report_spam_ham_classic\" version=\"$VERSION\""
+      "path": "classic/ch_oetiker_report_spamham.xml",
+      "pattern": "^<zimlet name=\"ch_oetiker_report_spamham\" version=\"[^\"]*\"",
+      "replacement": "<zimlet name=\"ch_oetiker_report_spamham\" version=\"$VERSION\"",
+      "verify": "^<zimlet name=\"ch_oetiker_report_spamham\" version=\"$VERSION\""
     },
     {
-      "path": "modern/ch_oetiker_report_spam_ham_modern.xml",
-      "pattern": "^<zimlet name=\"ch_oetiker_report_spam_ham_modern\" version=\"[^\"]*\"",
-      "replacement": "<zimlet name=\"ch_oetiker_report_spam_ham_modern\" version=\"$VERSION\"",
-      "verify": "^<zimlet name=\"ch_oetiker_report_spam_ham_modern\" version=\"$VERSION\""
+      "path": "modern/oetikerch-zimlet-report-spamham.xml",
+      "pattern": "^<zimlet name=\"oetikerch-zimlet-report-spamham\" version=\"[^\"]*\"",
+      "replacement": "<zimlet name=\"oetikerch-zimlet-report-spamham\" version=\"$VERSION\"",
+      "verify": "^<zimlet name=\"oetikerch-zimlet-report-spamham\" version=\"$VERSION\""
+    },
+    {
+      "path": "core/zsr-core.js",
+      "pattern": "^    var VERSION = '[^']*';",
+      "replacement": "    var VERSION = '$VERSION';",
+      "verify": "^    var VERSION = '$VERSION';"
     }
   ],
   "release_assets": [
-    "ch_oetiker_report_spam_ham_classic.zip",
-    "ch_oetiker_report_spam_ham_modern.zip"
+    "ch_oetiker_report_spamham.zip",
+    "oetikerch-zimlet-report-spamham.zip",
+    "oposs-spamham-zimbra_*_all.deb",
+    "oposs-spamham-zimbra-*.noarch.rpm"
   ],
   "dependabot": {
     "npm": [
       "/modern"
     ]
+  },
+  "gitea_packages": {
+    "url": "https://gitea.oetiker.ch",
+    "owner": "oposs",
+    "debian": {
+      "distribution": "stable",
+      "component": "main"
+    },
+    "rpm": {
+      "group": ""
+    }
   }
 }

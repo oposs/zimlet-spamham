@@ -1,0 +1,57 @@
+name: oposs-spamham-zimbra
+arch: all
+platform: linux
+version: ${VERSION}
+section: mail
+maintainer: Oetiker+Partner AG
+description: Send SPAM|HAM zimlets for the Zimbra Classic and Modern web clients
+homepage: https://github.com/oposs/zimlet-spamham
+license: MIT
+contents:
+  - src: stage/ch_oetiker_report_spamham.zip
+    dst: /usr/share/oposs-spamham-zimbra/ch_oetiker_report_spamham.zip
+    file_info:
+      mode: 0644
+  - src: stage/oetikerch-zimlet-report-spamham.zip
+    dst: /usr/share/oposs-spamham-zimbra/oetikerch-zimlet-report-spamham.zip
+    file_info:
+      mode: 0644
+  # The shipped config_template.xml of each zimlet, for spamham_write
+  - src: stage/templates
+    dst: /usr/share/oposs-spamham-zimbra/templates
+    type: tree
+  - src: packaging/spamham-lib.sh
+    dst: /usr/share/oposs-spamham-zimbra/spamham-lib.sh
+    file_info:
+      mode: 0644
+  - src: packaging/oposs-spamham-setup
+    dst: /usr/sbin/oposs-spamham-setup
+    file_info:
+      mode: 0755
+  # Settings files written at install or by oposs-spamham-setup
+  - dst: /etc/oposs-spamham-zimbra
+    type: dir
+    file_info:
+      mode: 0755
+  - src: docs/INSTALL.md
+    dst: /usr/share/doc/oposs-spamham-zimbra/INSTALL.md
+    file_info:
+      mode: 0644
+  - src: README.md
+    dst: /usr/share/doc/oposs-spamham-zimbra/README.md
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/doc/oposs-spamham-zimbra/copyright
+    file_info:
+      mode: 0644
+scripts:
+  postinstall: packaging/postinstall.sh
+  # Undeploys the zimlets on removal, not on upgrade
+  preremove: packaging/preremove.sh
+  # Removes the settings files on purge (deb)
+  postremove: packaging/postremove.sh
+deb:
+  scripts:
+    templates: packaging/debian/templates
+    config: packaging/debian/config

@@ -1,6 +1,6 @@
 // Global properties of this zimlet's configuration from the account
 // (GetInfo zimlets), parsed by ZsrCore for the account's mail domain.
-const NAME = 'ch_oetiker_report_spam_ham_modern';
+const NAME = 'oetikerch-zimlet-report-spamham';
 
 function zimletName(entry) {
 	const z = entry && entry.zimlet && entry.zimlet[0];

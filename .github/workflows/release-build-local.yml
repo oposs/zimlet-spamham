@@ -1,7 +1,8 @@
 name: Release build (local)
 
-# Builds the Classic and the Modern zimlet package of the release and
-# uploads them as release assets.
+# Builds the Classic and the Modern zimlet zip and the oposs-spamham-zimbra
+# .deb and .rpm (nfpm in podman, packaging/build-packages.sh) of the release
+# and uploads them as release assets.
 on:
   workflow_call:
     inputs:
@@ -44,15 +45,31 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          for x in classic/ch_oetiker_report_spam_ham_classic.xml modern/ch_oetiker_report_spam_ham_modern.xml; do
-            grep -q "^<zimlet name=\"[a-z_]*\" version=\"$VERSION\"" "$x" || {
+          for x in classic/ch_oetiker_report_spamham.xml modern/oetikerch-zimlet-report-spamham.xml; do
+            grep -q "^<zimlet name=\"[a-z_-]*\" version=\"$VERSION\"" "$x" || {
               echo "::error::$x does not carry version $VERSION"
               exit 1
             }
           done
 
+      - name: Build the packages
+        env:
+          VERSION: ${{ inputs.version }}
+        run: make RUN= package
+
+      - name: Check the package contents
+        run: |
+          for f in dist/*.deb; do
+            dpkg-deb -c "$f"
+            dpkg-deb -c "$f" | grep -q '/usr/share/oposs-spamham-zimbra/ch_oetiker_report_spamham.zip$'
+            dpkg-deb -c "$f" | grep -q '/usr/share/oposs-spamham-zimbra/oetikerch-zimlet-report-spamham.zip$'
+          done
+
       - uses: actions/upload-artifact@v7
         with:
           name: release-asset-zimlets
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/*.deb
+            dist/*.rpm
           if-no-files-found: error
