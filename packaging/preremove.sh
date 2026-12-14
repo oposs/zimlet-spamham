@@ -3,7 +3,8 @@
 #   deb prerm:   $1 = remove (upgrade, failed-upgrade, deconfigure: nothing)
 #   rpm %preun:  $1 = 0 on erase (1 on upgrade: nothing)
 #
-# zmzimletctl undeploy removes the LDAP entry (for all servers) but leaves the
+# zmzimletctl undeploy removes the LDAP entry (for all servers; see
+# SPAMHAM_KEEP_ZIMLETS below) but leaves the
 # zimlets in the zimbraZimletAvailableZimlets lists of COS and accounts, so
 # those values are removed as well; a later install would otherwise find the
 # zimlets enabled again. Never blocks the removal: a step that fails prints
@@ -18,6 +19,16 @@ ZIMBRA_HOME="${ZIMBRA_HOME:-/opt/zimbra}"
 ZIMLETS="ch_oetiker_report_spamham oetikerch-zimlet-report-spamham"
 
 [ -x "$ZIMBRA_HOME/bin/zmzimletctl" ] && id zimbra >/dev/null 2>&1 || exit 0
+
+# Undeploying acts on LDAP, for every mailbox server. When another server
+# keeps the package, SPAMHAM_KEEP_ZIMLETS=1 leaves the zimlets deployed.
+if [ "${SPAMHAM_KEEP_ZIMLETS:-}" = 1 ]; then
+    echo "oposs-spamham-zimbra: SPAMHAM_KEEP_ZIMLETS=1, the zimlets stay deployed. Once no server has the package, run as zimbra:" >&2
+    for name in $ZIMLETS; do
+        echo "  zmzimletctl undeploy $name" >&2
+    done
+    exit 0
+fi
 
 # LDAP search as the zimbra user: ldap_search <filter> <attr>...
 # The password goes to ldapsearch on stdin, not on its command line.

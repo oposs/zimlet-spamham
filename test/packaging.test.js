@@ -321,3 +321,11 @@ test('postremove: remove keeps them', () => {
   assert.equal(r.code, 0);
   assert.equal(fs.readdirSync(t.etc).length, 2);
 });
+
+test('preremove: SPAMHAM_KEEP_ZIMLETS leaves the zimlets deployed', () => {
+  const t = setup({ listing: listing([CLASSIC, MODERN]), env: { SPAMHAM_KEEP_ZIMLETS: '1' } });
+  const r = t.run('preremove.sh', ['remove']);
+  assert.equal(r.code, 0);
+  assert.equal(idx(r.log, /undeploy|^zmprov|^ldapsearch/), -1, r.log.join('\n'));
+  assert.match(r.err + r.out, new RegExp(`zmzimletctl undeploy ${CLASSIC}`));
+});

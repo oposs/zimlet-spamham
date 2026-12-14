@@ -114,3 +114,10 @@ Run the `zmprov mc` line for every COS that listed the old zimlets
 `apt remove` or `dnf remove` undeploys both zimlets and removes them from the
 zimlet lists of all COS and accounts. The settings files stay;
 `apt purge` removes them and the stored answers.
+
+Both act on all mailbox servers. To remove the package from one server
+while others keep it, leave the zimlets deployed:
+
+```sh
+sudo SPAMHAM_KEEP_ZIMLETS=1 apt remove oposs-spamham-zimbra
+```
