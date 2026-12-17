@@ -15,6 +15,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+### Fixed
+
+## 1.0.2 - 2026-12-17
+
+### Changed
+
 - The "Send SPAM|HAM" entry in the "More" menu of the Modern client has an
   icon, like the other entries there under Zimbra 10.1.23.
 
