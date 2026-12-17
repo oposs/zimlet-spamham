@@ -286,3 +286,22 @@ test('readConfig applies reportByDomain for the account', () => {
   assert.equal(cfg.reportAddress, 'abuse@example.org');
   assert.equal(cfg.reportTeam, 'Org Team');
 });
+
+/* ---- zimlet redux actions ---- */
+
+const { zimletActions } = require('../modern/src/lib/redux.js');
+
+test('zimletActions: Modern UI 5.0 keeps them on context.store', () => {
+  const actions = { zimlets: {}, notifications: {} };
+  assert.equal(zimletActions({ store: { zimletRedux: { actions } } }), actions);
+});
+
+test('zimletActions: Modern UI 4.x has them on the context', () => {
+  const actions = { zimlets: {} };
+  assert.equal(zimletActions({ store: {}, zimletRedux: { actions } }), actions);
+});
+
+test('zimletActions: none found gives an empty object', () => {
+  assert.deepEqual(zimletActions({}), {});
+  assert.deepEqual(zimletActions({ store: { zimletRedux: {} } }), {});
+});

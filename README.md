@@ -3,7 +3,7 @@
 [![CI](https://github.com/oposs/zimlet-spamham/actions/workflows/ci.yml/badge.svg)](https://github.com/oposs/zimlet-spamham/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/oposs/zimlet-spamham)](https://github.com/oposs/zimlet-spamham/releases/latest)
 
-"Send SPAM|HAM" for the Zimbra web clients (tested on Zimbra 10.1.21): a
+"Send SPAM|HAM" for the Zimbra web clients (tested on Zimbra 10.1.21 and on Modern UI 5.0 of 10.1.23): a
 toolbar button in the Classic client and an item in the "More" menu of the
 Modern client.
 
