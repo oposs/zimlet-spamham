@@ -15,7 +15,13 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- The "Send SPAM|HAM" entry in the "More" menu of the Modern client has an
+  icon, like the other entries there under Zimbra 10.1.23.
+
 ### Fixed
+
+- Under Zimbra 10.1.23 (Modern UI 5.0), "Send SPAM|HAM" in the Modern client
+  opened no dialog and showed no message. Zimbra 10.1.21 works as before.
 
 ## 1.0.1 - 2026-12-14
 

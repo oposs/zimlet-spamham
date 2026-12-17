@@ -12,6 +12,19 @@ zimlet-cli translates the JSX of `modern/src`, binds `preact` and the
 writes one `modern/build/index.js` in the module format the client loads.
 Only that file goes into the package.
 
+## Modern UI 5.0
+
+Modern UI 5.0 (Zimbra 10.1.23) no longer puts `zimletRedux` on the zimlet
+context; it is only on `context.store`. The zimlet looked for it on the
+context, found nothing, and skipped both the dialog and the notification
+without an error: "Send SPAM|HAM" did nothing on the first 10.1.23 server.
+`modern/src/lib/redux.js` takes `context.store.zimletRedux` and falls back
+to `context.zimletRedux` for the 4.x client of 10.1.21.
+
+5.0 renders the `ActionMenuItem` icon with `createElement(icon)`, so the
+icon is passed as a component. An element there makes the error boundary
+drop the menu entry (seen in `oposs/zimlet-outofoffice`).
+
 ## Modern build with pnpm
 
 CI runs the Modern project through repo-infra's `ri-ci-node-pnpm` piece in
